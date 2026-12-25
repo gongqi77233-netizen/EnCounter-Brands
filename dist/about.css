@@ -1,0 +1,72 @@
+@font-face {
+  font-family: 'Courier Prime';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/EnCounter-Brands/courier-prime-400.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/EnCounter-Brands/eb-garamond-400.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/EnCounter-Brands/eb-garamond-500.ttf) format('truetype');
+}
+
+body {
+ --background:#F0ECE6; --surface:#E0D4C4; --text:#343636; --accent:#704E32;
+ --font-editorial:'EB Garamond',Georgia,serif;
+ --font-detail:'Courier Prime',monospace;
+ --bg:var(--background); --silver:var(--surface); --paper:var(--background);
+ --line:color-mix(in srgb,var(--text) 24%,transparent);
+ background:var(--background); color:var(--text);
+ font-family:var(--font-editorial); font-size:16px; line-height:1.6;
+}
+.about h1,.about h2,.about h3 {
+ font-family:var(--font-editorial); font-weight:400;
+}
+.about .studio h1 {font-size:clamp(32px,3.5vw,52px);line-height:1.15;}
+.about .story-row h2 {font-size:clamp(26px,2.5vw,36px);line-height:1.2;}
+.about h3 {font-size:clamp(21px,2vw,28px);}
+.about main p {font-size:16px;line-height:1.6;max-width:620px;}
+.about nav,.about .section-label,.about .caption,.about .label,.about figcaption,.about #menu {
+ font-family:var(--font-detail);font-size:12px;font-weight:400;
+}
+.about .logo {font-family:var(--font-editorial);}
+.about footer {background:var(--surface);}
+.about :focus-visible {outline-color:var(--accent);}
+@media(max-width:767px) {
+ .about .studio h1 {font-size:34px;}
+ .about .story-row h2 {font-size:28px;}
+ .about h3 {font-size:23px;}
+ .about main p {font-size:15px;}
+}
+
+
+/* Shared editorial style across all pages. Hover rules stay in style.css. */
+body h1 {font:400 clamp(32px,3.5vw,52px)/1.15 var(--font-editorial);}
+body h2,body #services>h2 {font:400 clamp(26px,2.5vw,36px)/1.2 var(--font-editorial);}
+body h3 {font:400 clamp(21px,2vw,28px)/1.2 var(--font-editorial);}
+body p {font-size:16px;line-height:1.6;max-width:620px;}
+body .logo {font-family:var(--font-editorial);}
+body nav,body .label,body small,body figcaption,body #menu {font-family:var(--font-detail);font-size:12px;font-weight:400;}
+body footer,body #services {background:var(--surface);color:var(--text);}
+body .chapter {--bg:var(--background)!important;}
+body .pill {font-family:var(--font-detail);color:var(--text);}
+body.contact,body.contact footer,body input,body textarea,body select {color:var(--text);}
+body.contact {--bg:var(--background);--line:color-mix(in srgb,var(--text) 24%,transparent);}
+body :focus-visible {outline-color:var(--accent);}
+body .perspective img {height:auto;aspect-ratio:3/4;object-fit:cover;}
+@media(max-width:767px){
+ body h1 {font-size:34px;}
+ body h2,body #services>h2 {font-size:28px;}
+ body h3 {font-size:23px;}
+ body p {font-size:15px;}
+}

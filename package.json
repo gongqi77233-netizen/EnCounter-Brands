@@ -1,0 +1,25 @@
+{
+  "name": "encounter",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node test.mjs",
+    "build": "tsc && node build.ts",
+    "start": "python3 -m http.server 3000 -d dist"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/dm-sans": "^5.3.1",
+    "playwright": "^1.66.1",
+    "sharp": "^0.33.5",
+    "typescript": "^7.1.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12"
+  }
+}
