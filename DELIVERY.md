@@ -26,4 +26,6 @@
 
 最新更新已將 Distribution 顯示名稱改為 Brand Representation，Retail 改為 Retail & Market Development，保留舊路徑避免外部連結失效。更新 Retail 介紹及 Consulting 原有 Regulatory Readiness Coordination 段落。Services 橫幅寬度為原先三分之二，頁尾留白已縮減。聯絡表單改為直接寄送，需設定 GMAIL_APP_PASSWORD 並 Redeploy，真實郵件投遞尚未測試。
 
-頁尾修正已改用全頁 Flex 佈局，讓短頁面的頁尾貼齊視窗底部，避免頁尾之後露出淺色背景。保留頁尾內部必要間距，長頁面正常捲動。七個頁面已於 1894×1600、1440×900、390×844 驗證無頁尾外空白。
+頁尾修正已改用全頁三列 Grid 佈局，讓短頁面的頁尾貼齊視窗底部，避免頁尾之後露出淺色背景。保留頁尾內部必要間距，長頁面正常捲動。七個頁面已於 1894×1600、1440×900、390×844 驗證無頁尾外空白。
+
+頁尾追加修正採用 window.innerHeight 同步動態視窗高度，停用觸底回彈，並使用依檔案內容產生的 CSS／JS 版本指紋。已按 1894×909、1894×1600、390×844 及視窗調整情境驗證七個頁面。

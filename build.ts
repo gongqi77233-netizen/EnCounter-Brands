@@ -1,6 +1,9 @@
+import {createHash} from 'node:crypto'
+import {readFileSync as readAsset} from 'node:fs'
 import {mkdirSync,writeFileSync,cpSync,rmSync} from 'node:fs'
 import {services} from './services.ts'
 import {themes,palette} from './themes.ts'
+const assetVersions=Object.fromEntries(['style.css','about.css','app.js'].map(file=>[file,createHash('sha256').update(readAsset('assets/'+file)).digest('hex').slice(0,12)]))
 const recipient='encounterbrands@gmail.com'
 const origin=new URL(process.env.SITE_URL||'http://localhost:3000').origin
 const urls:string[]=[]
@@ -39,7 +42,7 @@ function page(path:string,title:string,body:string,cta='Let’s build your next 
  <meta property="og:type" content="website"><meta property="og:title" content="${title} — EnCounter">
  <meta property="og:description" content="${desc}"><meta name="twitter:card" content="summary_large_image">
  ${process.env.SITE_URL?`<link rel="canonical" href="${url}"><meta property="og:url" content="${url}"><meta property="og:image" content="${origin}/${photo}.webp">`:''}
- <link rel="stylesheet" href="/style.css?v=story-brand-2"><link rel="stylesheet" href="/about.css?v=all-pages-1"><script defer src="/app.js"></script></head><body class="${key}">
+ <link rel="stylesheet" href="/style.css?v=${assetVersions['style.css']}"><link rel="stylesheet" href="/about.css?v=${assetVersions['about.css']}"><script defer src="/app.js?v=${assetVersions['app.js']}"></script></head><body class="${key}">
  <a class="skip" href="#main">Skip to content</a><header>${logo}<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Open navigation">Menu +</button><nav id="nav" aria-label="Main navigation">${nav.map(n=>`<a href="/${n.toLowerCase()}" ${path.startsWith('/'+n.toLowerCase())?'aria-current="true"':''}>${n}${n==='Contact'?arrow:''}</a>`).join('')}</nav></header>
  <main id="main" tabindex="-1">${body}</main>
  <footer>${key==='contact'||key==='about'?'':`<section><h2>${cta}</h2>${link('Contact')}</section>`}<div class="end">${logo}<span>Independent fragrance consultancy across Asia, the UK and Europe.</span><span>© ${new Date().getFullYear()} EnCounter</span></div></footer></body></html>`)

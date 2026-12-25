@@ -1,3 +1,15 @@
+// Use the actual browser window height, including embedded browser resizing.
+let viewportFrame
+function syncViewportHeight(){
+ cancelAnimationFrame(viewportFrame)
+ viewportFrame=requestAnimationFrame(()=>{
+  document.documentElement.style.setProperty('--viewport-height',window.innerHeight+'px')
+ })
+}
+syncViewportHeight()
+window.addEventListener('resize',syncViewportHeight,{passive:true})
+window.visualViewport?.addEventListener('resize',syncViewportHeight,{passive:true})
+
 const menu=document.querySelector('#menu')
 function toggle(open){
  menu.setAttribute('aria-expanded',String(open))
