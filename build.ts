@@ -55,7 +55,7 @@ page('/','Independent fragrance market development',`<section class="hero"><div>
 <section class="split perspective"><img src="/perspective.webp" alt="Coffee and water glasses on a sunlit wooden table beneath green foliage"><div>${label('Our perspective')}<h2>From the buying desk to the shop floor.</h2><p>Our team combines commercial experience in fragrance buying and market development with a creative eye for how people discover scent in store.</p>${link('About us','/about')}</div></section>`)
 const intro=(name:string,title:string,desc='')=>`<section class="intro">${label(name)}<h1>${title}</h1>${desc?`<p>${desc}</p>`:''}</section>`
 page('/services','Services',intro('Services','From market understanding to lasting connections.')+chapters(true))
-services.forEach((s,i)=>page('/services/'+s.slug,s.name,`<div class="split feature">${intro(s.name,s.hero,s.intro)}${serviceImage(s)}</div><section>${s.topics.map(([name,text],j)=>`<article><h2>${name}</h2><p>${text}</p></article>`).join('')}<p class="note">${s.note}</p>${link('All services','/services')}</section>`,s.cta))
+services.forEach((s,i)=>page('/services/'+s.slug,s.name,`<div class="split feature">${intro(s.name,s.hero,s.intro)}${serviceImage(s)}</div><section>${s.topics.map(([name,text],j)=>`<article><h2>${name}</h2><p>${text}</p></article>`).join('')}${s.note?`<p class="note">${s.note}</p>`:''}${link('All services','/services')}</section>`,s.cta))
 page('/about','About',`
 <section class="studio">
 <div class="story"><img src="/perfume-shelves.webp" width="1086" height="1448" alt="Glass perfume bottles arranged on backlit shelves in a wooden cabinet"><div><h1>About EnCounter</h1>
