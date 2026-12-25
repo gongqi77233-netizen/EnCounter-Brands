@@ -70,3 +70,28 @@ body .perspective img {height:auto;aspect-ratio:3/4;object-fit:cover;}
  body h3 {font-size:23px;}
  body p {font-size:15px;}
 }
+
+/* Smaller service banners and a flush page ending. */
+body .services {color:var(--text)}
+.services .chapter{
+ width:66.666667%;margin-inline:auto;max-width:none;
+ padding:clamp(20px,2.666667vw,48px) clamp(16px,3.333333vw,64px);
+ grid-template-columns:minmax(0,1fr) minmax(100px,29%) 32px;
+ gap:clamp(16px,2vw,32px);
+}
+.services .chapter>div{min-width:0}
+.services .chapter>img{grid-column:2;grid-row:1}
+.services .chapter>svg{width:32px;grid-column:3;grid-row:1}
+footer .end{padding-bottom:0}
+footer .end .logo{--bleed:0 -10px}
+@media(max-width:740px){
+ .services .chapter{grid-template-columns:minmax(0,1fr) 24px;gap:16px}
+ .services .chapter>img{grid-column:1/-1;grid-row:2}
+ .services .chapter>svg{width:24px;grid-column:2;grid-row:1}
+}
+
+.contact-honeypot{display:none}
+.form-status:empty{display:none}
+form[aria-busy=true] button{cursor:wait;opacity:.65}
+
+body footer{overflow:clip}

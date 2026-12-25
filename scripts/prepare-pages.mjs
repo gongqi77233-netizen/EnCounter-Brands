@@ -9,7 +9,7 @@ for(const file of fs.readdirSync('dist',{recursive:true})){
  if(String(file).endsWith('.html')){
   let html=fs.readFileSync(full,'utf8')
   html=html.replace(/(href|src|action)="\/(?!\/)/g,'$1="'+base+'/').replaceAll(origin+'/',origin+base+'/')
-  fs.writeFileSync(full,html)
+  fs.writeFileSync(full,html.replace('data-endpoint="/api/contact"','data-endpoint="https://encounter-brands.vercel.app/api/contact"'))
  }else if(String(file).endsWith('.css')){
   fs.writeFileSync(full,fs.readFileSync(full,'utf8').replace(/url\(\//g,'url('+base+'/'))
  }

@@ -5,7 +5,9 @@ Use Node 24 and Python 3. Run `npm ci`, `npm run build`, then `npm start`. Open 
 
 ## Launch settings
 
-Set SITE_URL to the public HTTPS origin and CONTACT_EMAIL to the public enquiry address before running npm run build. Upload the resulting dist contents to a static host. Without SITE_URL the sitemap uses localhost and public canonical and social image URLs are omitted. Without CONTACT_EMAIL the contact form opens an unaddressed draft. Visitors review and send drafts in their own email app.
+Set SITE_URL to the public HTTPS origin before building. The service URLs remain /services/distribution and /services/retail to preserve existing links. Their displayed names are Brand Representation and Retail & Market Development.
+
+Contact submits to a Vercel Node function and emails encounterbrands@gmail.com using Gmail SMTP. Set GMAIL_APP_PASSWORD in Vercel Production and redeploy. See CONTACT-SETUP.md. No emails are sent until credentials are configured. Failed requests preserve the visitor's message and never claim success. GitHub Pages calls the deployed Vercel endpoint.
 
 ## Images and logos
 

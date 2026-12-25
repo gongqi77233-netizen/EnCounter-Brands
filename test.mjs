@@ -2,6 +2,7 @@ import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--no-sandbox']})
 const p=await browser.newPage({reducedMotion:'reduce'})
+await p.route('**/api/contact',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({success:true})}))
 for(const width of [1440,768,375]){
 await p.setViewportSize({width,height:900})
 for(const [i,path] of ['','services','services/consulting','services/distribution','services/retail','about','contact'].entries()){
@@ -15,7 +16,7 @@ if(path==='about'){
 }
 if(width===1440){
  await p.mouse.move(1,1)
- for(const item of await p.locator("a:visible:not(.skip),button:visible,input,select,textarea").all()){
+ for(const item of await p.locator("a:visible:not(.skip),button:visible,input:visible,select:visible,textarea:visible").all()){
   const background=()=>item.evaluate(el=>{
    const layer=getComputedStyle(el.closest('label')||el,'::before')
    return [layer.opacity,layer.backgroundColor,layer.filter,layer.borderRadius]
@@ -37,7 +38,7 @@ if(width===1440){
  }
  await p.evaluate(()=>scrollTo(0,0))
 }
-if(width===1440)for(const url of await p.locator("a").evaluateAll(as=>as.map(a=>a.href)))assert((await p.request.get(url)).ok(),url)
+if(width===1440)for(const url of await p.locator("a").evaluateAll(as=>as.map(a=>a.href).filter(url=>/^https?:/.test(url))))assert((await p.request.get(url)).ok(),url)
 assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth&&[...document.images].every(i=>i.naturalWidth)),path+width)
 await p.screenshot({path:'/tmp/p'+width+i+'.jpg',fullPage:true})
 if(path==="about")assert.deepEqual(await p.locator('main h1, main h2').allTextContents(),['About EnCounter','Our Approach'])
@@ -55,9 +56,10 @@ if(width===375){await p.click('#menu');await p.keyboard.press('Escape');assert(a
 await p.click('form button')
 assert(await p.locator(':invalid').count()>0)
 for(const [name,value] of Object.entries({name:'Alex',email:'alex@example.org',message:'Rose & iris'}))await p.fill('[name='+name+']',value)
-await p.selectOption('select','Retail')
+await p.selectOption('select','Retail & Market Development')
 assert(await p.evaluate(()=>document.querySelector('form').checkValidity()))
 await p.click('form button')
+await p.getByRole('status').filter({hasText:'Your enquiry has been sent'}).waitFor()
 console.log(width,'passed')
 }
 await browser.close()

@@ -1,18 +1,17 @@
 import {mkdirSync,writeFileSync,cpSync,rmSync} from 'node:fs'
 import {services} from './services.ts'
 import {themes,palette} from './themes.ts'
-const recipient=process.env.CONTACT_EMAIL?.trim()||''
-if(recipient&&!/^[a-z0-9._+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i.test(recipient))throw Error('Invalid CONTACT_EMAIL')
+const recipient='encounterbrands@gmail.com'
 const origin=new URL(process.env.SITE_URL||'http://localhost:3000').origin
 const urls:string[]=[]
 const descriptions:Record<string,string>={
- home:'EnCounter helps fragrance brands enter new markets across the UK, Europe and Asia through consulting, distribution and retail.',
+ home:'EnCounter helps fragrance brands enter new markets across the UK, Europe and Asia through consulting, brand representation and retail &amp; market development.',
  services:'Explore market research, distribution planning and retail development for independent fragrance brands.',
  consulting:'Identify fragrance market opportunities and understand local customers before entering a new market.',
- distribution:'Plan distribution channels and find the right retail relationships for your fragrance brand.',
- retail:'Create fragrance retail experiences through product selection, merchandising and customer service.',
+ distribution:'Explore brand representation and develop retail relationships for your fragrance brand.',
+ retail:'Develop retail opportunities, buyer relationships and commercial partnerships across the UK and beyond.',
  about:'Meet EnCounter, a UK-based fragrance consultancy with experience across the UK, Europe and Asia.',
- contact:'Discuss your fragrance brand’s consulting, distribution or retail needs with EnCounter.'
+ contact:'Discuss your fragrance brand’s consulting, brand representation or retail and market development needs with EnCounter.'
 }
 const alt=['Amber perfume in a clear glass bottle framed by pink lilies','A drop of golden oil suspended above a glass dish','Perfume bottles on sunlit terracotta plinths']
 const img=(i:number)=>`<img src="/${i}.webp" alt="${alt[i]}">`
@@ -32,7 +31,7 @@ function page(path:string,title:string,body:string,cta='Let’s build your next 
  const url=origin+path+(path==='/'?'':'/')
  urls.push(url)
  const desc=descriptions[key]
- const photo=services.some(s=>s.name.toLowerCase()===key)?key:key==='about'?'perfume-shelves':'boutique'
+ const photo=services.some(s=>s.slug===key)?key:key==='about'?'perfume-shelves':'boutique'
  const dir='dist'+path
  mkdirSync(dir,{recursive:true})
  writeFileSync(dir+'/index.html',`<!doctype html><html lang="en-GB" style="${tokens};${vars(key)}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title} — EnCounter</title>
@@ -48,27 +47,27 @@ function page(path:string,title:string,body:string,cta='Let’s build your next 
 rmSync('dist/experience',{recursive:true,force:true})
 cpSync('assets','dist',{recursive:true})
 const label=(s:string)=>`<div class="label">${s}</div>`
-const serviceImage=(s:typeof services[number])=>`<img src="/${s.name.toLowerCase()}.webp" alt="${s.photoAlt}">`
-const chapters=(large=false)=>services.map((s,i)=>`<a class="chapter" style="${vars(s.name.toLowerCase())}" href="/services/${s.name.toLowerCase()}"><div><h2>${s.name}</h2>${large?`<p>${s.summary}</p>`:''}</div>${large?serviceImage(s):''}${arrow}</a>`).join('')
+const serviceImage=(s:typeof services[number])=>`<img src="/${s.slug}.webp" alt="${s.photoAlt}">`
+const chapters=(large=false)=>services.map((s,i)=>`<a class="chapter" style="${vars(s.slug)}" href="/services/${s.slug}"><div><h2>${s.name}</h2>${large?`<p>${s.summary}</p>`:''}</div>${large?serviceImage(s):''}${arrow}</a>`).join('')
 page('/','Independent fragrance market development',`<section class="hero"><div>${label('Independent fragrance market development')}<h1>Connecting<br>Brands, Markets<br>and <em>People.</em></h1><p>Specialist strategy, retail partnerships and brand experiences between Asia, the UK and Europe.</p>${link('Explore services','#services')}</div>
 <figure><div class="slides">${slides.map(([file,a],i)=>`<img src="/${file}.webp"  alt="${a}" ${i?'hidden':''}>`).join('')}</div><figcaption><span class="sr-only" aria-live="polite">Pink peonies in a blue and white vase beside fragrances on a boutique counter</span><i></i><button aria-label="Previous image">${arrow}</button><button aria-label="Next image">${arrow}</button></figcaption></figure></section>
 <section id="services">${label('Our services')}<h2>EnCounter helps fragrance brands navigate new markets, build meaningful retail relationships and connect with consumers through considered local activation.</h2>${chapters()}</section>
 <section class="split perspective"><img src="/perspective.webp" alt="Coffee and water glasses on a sunlit wooden table beneath green foliage"><div>${label('Our perspective')}<h2>From the buying desk to the shop floor.</h2><p>Our team combines commercial experience in fragrance buying and market development with a creative eye for how people discover scent in store.</p>${link('About us','/about')}</div></section>`)
 const intro=(name:string,title:string,desc='')=>`<section class="intro">${label(name)}<h1>${title}</h1>${desc?`<p>${desc}</p>`:''}</section>`
 page('/services','Services',intro('Services','From market understanding to lasting connections.')+chapters(true))
-services.forEach((s,i)=>page('/services/'+s.name.toLowerCase(),s.name,`<div class="split feature">${intro(s.name,s.hero,s.intro)}${serviceImage(s)}</div><section>${s.topics.map(([name,text],j)=>`<article><h2>${name}</h2><p>${text}</p></article>`).join('')}<p class="note">${s.note}</p>${link('All services','/services')}</section>`,s.cta))
+services.forEach((s,i)=>page('/services/'+s.slug,s.name,`<div class="split feature">${intro(s.name,s.hero,s.intro)}${serviceImage(s)}</div><section>${s.topics.map(([name,text],j)=>`<article><h2>${name}</h2><p>${text}</p></article>`).join('')}<p class="note">${s.note}</p>${link('All services','/services')}</section>`,s.cta))
 page('/about','About',`
 <section class="studio">
 <div class="story"><img src="/perfume-shelves.webp" width="1086" height="1448" alt="Glass perfume bottles arranged on backlit shelves in a wooden cabinet"><div><h1>About EnCounter</h1>
 <p><span class="story-brand">EnCounter</span> is a UK-based fragrance consultancy bringing together over a decade of combined industry experience across the UK, Europe and Asia.</p>
 <p>We work with fragrance brands to identify market opportunities, develop a deeper understanding of consumers, and create meaningful retail and brand experiences that support sustainable, long-term growth.</p>
-<p>Through our expertise in consulting, distribution and retail, we connect brands with new markets while navigating the cultural and commercial complexities of the international fragrance industry.</p></div></div></section>
+<p>Through our expertise in consulting, brand representation and retail &amp; market development, we connect brands with new markets while navigating the cultural and commercial complexities of the international fragrance industry.</p></div></div></section>
 <section class="story-row"><h2>Our Approach</h2>
 <div><p>Our approach combines market insight, commercial expertise and creative thinking.</p>
 <p>We believe that successful brand development requires more than market access. It requires an understanding of local cultures, consumer behaviours and the evolving relationship between brands and their audiences.</p>
 <p>By bringing together strategic thinking and practical industry experience, we help fragrance brands develop considered, relevant and commercially sustainable approaches to growth.</p></div></section>
 `)
-page('/contact','Contact',`<div class="split">${intro('Contact','Start a conversation.','Tell us about your brand, your market and what comes next.')}<form data-to="${recipient}"><label>Name<input name="name" autocomplete="name" required pattern=".*\\S.*"></label><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Company (optional)<input name="company" autocomplete="organization"></label><label>Subject / Service<select name="service" required><option value="">Select a service</option>${services.map(s=>`<option>${s.name}</option>`).join('')}<option>General enquiry</option></select></label><label>Message<textarea rows="4" name="message" maxlength="1200" required></textarea></label><p>${recipient||'Our contact address is pending. Your draft will open with the recipient blank.'} This opens a draft in your email app for you to review and send.</p><button class="pill">Open email draft ${arrow}</button></form></div>`)
+page('/contact','Contact',`<div class="split">${intro('Contact','Start a conversation.','Tell us about your brand, your market and what comes next.')}<form data-to="${recipient}" data-endpoint="/api/contact"><label>Name<input name="name" maxlength="120" autocomplete="name" required pattern=".*\\S.*"></label><label>Email<input name="email" maxlength="254" type="email" autocomplete="email" required></label><label>Company (optional)<input name="company" maxlength="200" autocomplete="organization"></label><label>Subject / Service<select name="service" required><option value="">Select a service</option>${services.map(s=>`<option>${s.name}</option>`).join('')}<option>General enquiry</option></select></label><label>Message<textarea rows="4" name="message" maxlength="5000" required></textarea></label><p>Your enquiry will be sent to <a href="mailto:encounterbrands@gmail.com">encounterbrands@gmail.com</a>.</p><label class="contact-honeypot" aria-hidden="true">Leave this field blank<input name="website" tabindex="-1" autocomplete="off"></label><button class="pill" type="submit">Send enquiry ${arrow}</button><p class="form-status" role="status" aria-live="polite" tabindex="-1"></p></form></div>`)
 
 writeFileSync('dist/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(url=>'<url><loc>'+url+'</loc></url>').join('\n')+'</urlset>')
 

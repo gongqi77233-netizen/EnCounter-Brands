@@ -19,10 +19,31 @@ document.querySelectorAll('figcaption button').forEach((b,i)=>b.onclick=()=>{
 const form=document.querySelector('form')
 if(form){
  const message=form.elements.message
+ const button=form.querySelector('button[type="submit"]')
+ const status=form.querySelector('.form-status')
  message.oninput=()=>message.setCustomValidity(message.value.trim()?'':'Please enter a message.')
- form.onsubmit=e=>{
- e.preventDefault()
- const {name,email,company,service,message}=Object.fromEntries(new FormData(form))
- location.href='mailto:'+form.dataset.to+'?subject='+encodeURIComponent(service+' enquiry')+'&body='+encodeURIComponent([message,'',name,company,email].join('\r\n'))
+ form.onsubmit=async e=>{
+  e.preventDefault()
+  if(form.getAttribute('aria-busy')==='true')return
+  if(!form.reportValidity())return
+  const body=Object.fromEntries(new FormData(form))
+  const original=button.innerHTML
+  button.disabled=true
+  form.setAttribute('aria-busy','true')
+  status.textContent='Sending your enquiry…'
+  try{
+   const response=await fetch(form.dataset.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(25000)})
+   const result=await response.json().catch(()=>({}))
+   if(!response.ok||!result.success)throw Error(result.error||'Your enquiry could not be sent. Please email encounterbrands@gmail.com directly.')
+   form.reset()
+   status.textContent='Thank you. Your enquiry has been sent. We will reply to the email address you provided.'
+  }catch(error){
+   status.textContent=error.name==='TimeoutError'?'We could not confirm delivery. Please email encounterbrands@gmail.com directly before resending.':error.message
+  }finally{
+   form.removeAttribute('aria-busy')
+   button.disabled=false
+   button.innerHTML=original
+   status.focus()
+  }
  }
 }

@@ -23,3 +23,5 @@
 全站沿用 About 米色與棕色風格及本地字體，保留灰色懸停。Experience 頁面及導覽已移除。首頁 perspective.webp 為根據聊天照片製作的豎版預覽，並非直接裁切原始檔，細節可能有差異。
 
 已依最新指示從 About 頁移除整個 Selected Brand Experience 區塊，包括標題、說明、輪播與免責文字。品牌元件及素材稽核檔保留作為原始碼備份，不在公開頁面顯示。
+
+最新更新已將 Distribution 顯示名稱改為 Brand Representation，Retail 改為 Retail & Market Development，保留舊路徑避免外部連結失效。更新 Retail 介紹及 Consulting 原有 Regulatory Readiness Coordination 段落。Services 橫幅寬度為原先三分之二，頁尾留白已縮減。聯絡表單改為直接寄送，需設定 GMAIL_APP_PASSWORD 並 Redeploy，真實郵件投遞尚未測試。
