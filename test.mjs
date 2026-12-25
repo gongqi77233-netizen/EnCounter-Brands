@@ -2,7 +2,7 @@ import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 const browser=await chromium.launch({executablePath:process.env.CHROME||'/usr/bin/chromium',args:['--no-sandbox']})
 const p=await browser.newPage({reducedMotion:'reduce'})
-await p.route('**/api/contact',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({success:true})}))
+await p.route('**/api/contact/',route=>route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({success:true})}))
 for(const width of [1440,768,375]){
 await p.setViewportSize({width,height:900})
 for(const [i,path] of ['','services','services/consulting','services/distribution','services/retail','about','contact'].entries()){
