@@ -95,3 +95,10 @@ footer .end .logo{--bleed:0 -10px}
 form[aria-busy=true] button{cursor:wait;opacity:.65}
 
 body footer{overflow:clip}
+
+/* Keep the footer at the viewport edge on short pages. */
+html{min-height:100%;background:var(--surface,#E0D4C4)}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+body>header,body>footer{flex-shrink:0}
+body>main{flex:1 0 auto;min-width:0}
+body footer .end{padding-bottom:clamp(16px,1vw,24px)}
